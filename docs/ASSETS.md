@@ -16,3 +16,5 @@
 - `public/fonts/cormorant-garamond-latin-500.woff2`: [Fontsource Cormorant Garamond 5.3.0](https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5.3.0/files/cormorant-garamond-latin-500-normal.woff2), Latin weight 500, SIL OFL 1.1, bundled in `public/fonts/Cormorant-Garamond-OFL.txt`.
 - Both fonts are local; no font CDN or tracking request is needed at runtime. Typography retains system fallbacks.
 - SVG icons must be original simple geometry or a documented licensed package; no reference-site logos or icons are copied.
+
+- Matching Latin weight 600: `public/fonts/cormorant-garamond-latin-600.woff2`, same Fontsource 5.3.0 distribution and bundled Cormorant OFL license.

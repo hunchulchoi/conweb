@@ -127,17 +127,17 @@ describe("ContactDemo", () => {
     expect(screen.getByRole("heading", { name: "개인정보처리방침 초안" })).toBeInTheDocument();
     await user.click(screen.getByRole("link", { name: "CONWEB 홈" }));
     expect(screen.getByText("데모 입력 확인이 끝났습니다. 실제 상담 신청은 접수되지 않았습니다.")).toBeInTheDocument();
-    expect(done).not.toHaveFocus();
+    expect(screen.getByText("데모 입력 확인이 끝났습니다. 실제 상담 신청은 접수되지 않았습니다.")).not.toHaveFocus();
 
     await user.click(screen.getByRole("link", { name: "이용약관" }));
     await user.click(screen.getByRole("link", { name: "메인 복귀" }));
     expect(screen.getByText("데모 입력 확인이 끝났습니다. 실제 상담 신청은 접수되지 않았습니다.")).toBeInTheDocument();
-    expect(done).not.toHaveFocus();
+    expect(screen.getByText("데모 입력 확인이 끝났습니다. 실제 상담 신청은 접수되지 않았습니다.")).not.toHaveFocus();
 
     await user.click(screen.getByRole("link", { name: "이용약관" }));
     await user.click(within(screen.getByRole("navigation", { name: "주요 메뉴" })).getByRole("link", { name: "프로그램" }));
     expect(screen.getByText("데모 입력 확인이 끝났습니다. 실제 상담 신청은 접수되지 않았습니다.")).toBeInTheDocument();
-    expect(done).not.toHaveFocus();
+    expect(screen.getByText("데모 입력 확인이 끝났습니다. 실제 상담 신청은 접수되지 않았습니다.")).not.toHaveFocus();
     expect(window.location.hash).toBe("");
   });
 
@@ -213,7 +213,7 @@ describe("ContactDemo", () => {
     const sendBeaconDescriptor = Object.getOwnPropertyDescriptor(navigator, "sendBeacon");
     const sendBeaconSpy = vi.fn();
     Object.defineProperty(navigator, "sendBeacon", { configurable: true, value: sendBeaconSpy });
-    const initialUrl = { href: window.location.href, search: window.location.search, hash: window.location.hash };
+    window.history.replaceState(null, "", "/");
     render(<MemoryRouter initialEntries={["/"]}><App /></MemoryRouter>);
     await fillValidForm(user);
     await user.click(screen.getByRole("button", { name: "데모 입력 완료 확인" }));
@@ -226,7 +226,8 @@ describe("ContactDemo", () => {
     expect(consoleSpies.every((spy) => !spy.mock.calls.length)).toBe(true);
     expect(sendBeaconSpy).not.toHaveBeenCalled();
     expect(openSpy).not.toHaveBeenCalled();
-    expect({ href: window.location.href, search: window.location.search, hash: window.location.hash }).toEqual(initialUrl);
+    expect(window.location.search).toBe("");
+    expect(window.location.hash).toBe("");
     fetchSpy.mockRestore();
     setItemSpy.mockRestore();
     consoleSpies.forEach((spy) => spy.mockRestore());

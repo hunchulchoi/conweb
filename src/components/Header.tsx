@@ -14,6 +14,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDivElement>(null);
+  const resizedToDesktop = useRef(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -22,7 +23,7 @@ export function Header() {
       if (location.pathname !== "/") return;
       let active = "top";
       let closestTop = -Infinity;
-      for (const [id] of links) {
+      for (const id of [...links.map(([id]) => id), "contact"]) {
         const section = document.getElementById(id);
         if (section) {
           const top = section.getBoundingClientRect().top;
@@ -45,7 +46,7 @@ export function Header() {
     const background = Array.from(document.querySelectorAll<HTMLElement>("main, footer, .site-header, .skip-link"));
     const previousInert = background.map((element) => element.hasAttribute("inert"));
     background.forEach((element) => element.setAttribute("inert", ""));
-    const onResize = () => { if (window.innerWidth >= 1024) setOpen(false); };
+    const onResize = () => { if (window.innerWidth >= 1024) { resizedToDesktop.current = true; setOpen(false); } };
     window.addEventListener("resize", onResize);
     document.body.style.overflow = "hidden";
     const menu = dialog.current;
@@ -89,7 +90,9 @@ export function Header() {
       background.forEach((element, index) => { if (!previousInert[index]) element.removeAttribute("inert"); });
       window.removeEventListener("resize", onResize);
       document.removeEventListener("keydown", onKeyDown);
-      trigger.current?.focus();
+      if (resizedToDesktop.current) document.querySelector<HTMLElement>(".site-header .brand")?.focus();
+      else trigger.current?.focus();
+      resizedToDesktop.current = false;
     };
   }, [open]);
 
@@ -110,7 +113,7 @@ export function Header() {
       </Link>
     ));
   const contactLink = (mobile = false) => (
-    <Link className={mobile ? undefined : "button button--small header-cta"} to={{ pathname: "/", hash: "#contact" }} onClick={() => { setCurrent("contact"); if (mobile) setOpen(false); }}>문의하기</Link>
+    <Link aria-current={location.pathname === "/" && current === "contact" ? "location" : undefined} className={mobile ? undefined : "button button--small header-cta"} to={{ pathname: "/", hash: "#contact" }} onClick={() => { setCurrent("contact"); if (mobile) setOpen(false); }}>문의하기</Link>
   );
   return (
     <>

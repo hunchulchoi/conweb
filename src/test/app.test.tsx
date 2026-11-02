@@ -21,7 +21,7 @@ test("navigates between policy drafts and home", async () => {
   ).toBeInTheDocument();
   await user.click(screen.getByRole("link", { name: "CONWEB 홈" }));
   expect(
-    screen.getByRole("heading", { name: "사이트의 기반을 준비했습니다." }),
+    screen.getByRole("heading", { name: "방향을 정리하고, 실행을 설계합니다." }),
   ).toBeInTheDocument();
 });
 
@@ -59,7 +59,7 @@ test("repeated navigation to the same anchor scrolls each time", async () => {
 
 test("malformed percent-encoded hashes do not crash", () => {
   render(<MemoryRouter initialEntries={["/#%E0%A4%A"]}><App /></MemoryRouter>);
-  expect(screen.getByRole("heading", { name: "사이트의 기반을 준비했습니다." })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "방향을 정리하고, 실행을 설계합니다." })).toBeInTheDocument();
 });
 
 test("menu wraps forward, isolates background, and restores it on link selection", async () => {
@@ -81,7 +81,7 @@ test("menu wraps forward, isolates background, and restores it on link selection
   expect(within(dialog).getByRole("button", { name: "메뉴 닫기" })).toHaveFocus();
   await user.click(within(dialog).getByRole("link", { name: "소개" }));
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  expect(trigger).toHaveFocus();
+  expect(screen.getByRole("heading", { name: "방향을 정리하고, 실행을 설계합니다." })).toHaveFocus();
   expect(main).not.toHaveAttribute("inert");
   expect(footer).toHaveAttribute("inert");
   expect(document.body.style.overflow).toBe("auto");
@@ -99,7 +99,7 @@ test("resizing to desktop closes menu and restores background", async () => {
   Object.defineProperty(window, "innerWidth", { configurable: true, value: 1024 });
   fireEvent(window, new Event("resize"));
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  expect(trigger).toHaveFocus();
+  expect(screen.getByRole("link", { name: "CONWEB 홈" })).toHaveFocus();
   expect(screen.getByRole("main")).not.toHaveAttribute("inert");
   expect(document.body.style.overflow).toBe("");
   Object.defineProperty(window, "innerWidth", { configurable: true, value: originalWidth });

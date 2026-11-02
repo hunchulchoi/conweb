@@ -12,9 +12,24 @@ function ScrollToLocation() {
     if (hash) {
       let id = hash.slice(1);
       try { id = decodeURIComponent(id); } catch { /* Keep malformed hashes harmless. */ }
-      document.getElementById(id)?.scrollIntoView();
+      const target = document.getElementById(id);
+      const heading = target?.querySelector<HTMLElement>("h1, h2");
+      if (heading) { heading.setAttribute("tabindex", "-1"); heading.focus({ preventScroll: true }); }
+      target?.scrollIntoView();
     } else window.scrollTo(0, 0);
   }, [pathname, hash, key]);
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const anchor = (event.target as Element).closest<HTMLAnchorElement>("a[href^=\"#\"]");
+      if (!anchor || anchor.hash === "#main-content") return;
+      const target = document.getElementById(anchor.hash.slice(1));
+      if (!target) return;
+      const heading = target.querySelector<HTMLElement>("h1, h2");
+      if (heading) { heading.setAttribute("tabindex", "-1"); heading.focus({ preventScroll: true }); }
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
   return null;
 }
 export function App() {
