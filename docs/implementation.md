@@ -60,4 +60,11 @@ Claude approved this checkpoint in `docs/reviews/07-scroll-motion.md` after inde
 
 CONWEB-30–32 add four clearly labeled demo metrics, an illustrative consultant profile with a licensed local portrait, and case-study review cards. Three metrics count once; the 1:1 ratio stays static. Reviews show specialty, region, preparation period and outcome, label sample feedback, and report the cards at least 50% visible with a dominant-card fallback. Keyboard navigation, native horizontal scrolling, reduced motion, print and empty/single states are covered.
 
+
 Final verification: 51/51 tests, typecheck and production build passed; gzip output is 75.56 kB JavaScript and 6.85 kB CSS. Chromium, restored Firefox and WebKit viewport emulation passed the seven-width layout matrix; interaction checks passed at 390 and 1440 px. Claude's final independent review approves the current implementation with no blockers; the optional one-frame entrance flash remains a polish note. Evidence and the physical-device limitation are recorded in `docs/qa.md`; CONWEB-21 remains open for physical-device coverage. Review details are in `docs/reviews/09-trust-case-studies.md`.
+
+## Follow-up: review autoplay, suit-and-tablet photo, and CONWEB branding
+
+User-directed scope is tracked in module `7c591b37-4714-428f-b304-af379d6ac339`: CONWEB-33 covers review autoplay, CONWEB-34 the licensed suit-and-tablet stock photo, and CONWEB-35 the shared CONWEB logo and favicon exports. The autoplay exception is limited to reviews and documents pause/resume behavior, hidden-tab/offscreen/reduced-motion/print suspension, hash-heading focus, and lifecycle cleanup. The portrait source is a licensed Pexels photograph by Mikhail Nilov, not AI-generated; the photographed person is unrelated to the fictional consultant and does not endorse CONWEB. Asset and Pretendard OFL details are in `docs/ASSETS.md`.
+
+Coordinator verification: 67/67 tests, typecheck, production build, and Chrome/WebKit autoplay checks passed. The two focused review test files contain 24 passing tests. Physical devices remain untested under CONWEB-21. Full evidence and limits are in `docs/qa.md`. Claude's independent report `docs/reviews/10-autoplay-brand.md` remains review evidence; no edits were made to it.

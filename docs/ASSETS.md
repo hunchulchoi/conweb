@@ -32,7 +32,13 @@ Added 2026-11-02 following the user's request to adapt the MVP to 병·의원 �
 
 All three use the [Unsplash License](https://unsplash.com/license), downloaded locally. No source-site hotlink at runtime. The original architectural hero remains an illustrative background; the additional images explain medical practice opening, planning and operations without inventing actual clients.
 
-## Consultant profile portrait
+## Consultant suit and tablet photograph
+
+- Source: [Woman Wearing Beige Blazer Holding a Tablet Computer](https://www.pexels.com/photo/woman-wearing-beige-blazer-holding-a-tablet-computer-9304686/) by Mikhail Nilov, downloaded 2026-11-02 under the [Pexels License](https://www.pexels.com/license/), which permits website use. Do not imply endorsement by the person pictured.
+- Local file: `public/media/consultant-suit-tablet.webp` (1200×1800 WebP, quality 82), encoded from the source JPEG without semantic edits. It is a stock photograph, not AI-generated; the person pictured is unrelated to the fictional example profile and is not presented as its consultant.
+- Built-in image generation was attempted but failed due to missing `api.model.images.request` scope.
+
+## Earlier consultant profile portrait (historical)
 
 - Source: [Unsplash portrait photo-1580489944761-15a19d654956](https://images.unsplash.com/photo-1580489944761-15a19d654956?fm=webp&w=1200&q=80), downloaded 2026-11-02 under the [Unsplash License](https://unsplash.com/license).
 - Local file: `public/media/consultant-portrait.webp` (1200×1510 WebP). The image is a stock example, unrelated to the fictional profile; the person is not an actual CONWEB consultant and does not endorse CONWEB.

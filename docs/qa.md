@@ -4,7 +4,11 @@ Date: 2026-11-02. Scope: 병·의원 개원 컨설팅 frontend MVP, including sc
 
 ## Final follow-up: trust content and case studies (CONWEB-30–32)
 
-Current tree: 51/51 tests passed; typecheck and production build passed. Built assets are 75.56 kB gzip JavaScript and 6.85 kB gzip CSS. Earlier counts below remain checkpoint-specific history.
+Current tree after review autoplay, branding and the suit-and-tablet image: 67/67 tests passed; typecheck and production build passed. Built assets are 76.56 kB gzip JavaScript (`ByGAw5jQ`) and 7.00 kB gzip CSS. Earlier counts below remain checkpoint-specific history.
+
+## Review autoplay, branding, and suit-and-tablet photo follow-up
+
+Coordinator-verified automated checks: 67/67 tests passed; the two focused review test files contain 24 passing tests. Typecheck and production build passed. In Chrome, autoplay movement, hover pause/resume, keyboard interaction, and reduced-motion behavior passed at 390 px; the responsive layout/no-overflow matrix passed at 320, 390, 768, 1024, and 1440 px with no page errors. WebKit iPhone 13 emulation passed hash-triggered auto advance, tap-to-pause, and explicit tap-to-play; it reported no hover media query with CSS hover available. The earlier timeout came from the QA harness preserving a paused state while navigating to the same hash; the run was fixed by starting from the page root. Physical-device coverage remains open under CONWEB-21. The portrait uses the licensed Pexels 9304686 photograph by Mikhail Nilov, locally encoded to 1200×1800 WebP (quality 82, 69,460 bytes), with a 4:5 crop at `50% 25%` on desktop and mobile. It is stock photography and does not depict or endorse the fictional consultant. Screenshots: `output/playwright/autoplay-brand/suit-tablet-mobile.png` and `output/playwright/autoplay-brand/suit-tablet-desktop.png`. All six icon URLs returned HTTP 200 with the expected image content types. See `docs/reviews/10-autoplay-brand.md` for the independent code review and its recorded scope.
 
 The home page now has eight sections: four one-time demo metrics (three animated quantities and one static 1:1 ratio), an illustrative consultant profile with a licensed local portrait, and three case-study reviews. The case cards show specialty, region, preparation period and outcome; example feedback is labeled. The review counter uses a 50% visible-card threshold and falls back to the most visible card.
 
