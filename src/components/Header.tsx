@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { siteCopy } from "../content/site";
 import { Link, useLocation } from "react-router-dom";
 
 const links = [
@@ -163,7 +164,7 @@ export function Header() {
             </button>
           </div>
           <nav aria-label="모바일 메뉴">{navLinks(true)}{contactLink(true)}</nav>
-          <p>생각을 실행으로 연결합니다.</p>
+          <p>{siteCopy.footer.tagline}</p>
         </div>
       )}
     </>

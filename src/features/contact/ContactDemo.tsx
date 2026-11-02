@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "../../components/Button";
-import { programs } from "../../content/site";
+import { programs, siteCopy } from "../../content/site";
 import { useContactDraft } from "./ContactDraft";
 import type { ContactDraft } from "./ContactDraft";
 import { validateContactDraft } from "./validation";
@@ -92,9 +92,9 @@ export default function ContactDemo() {
     <section className="contact section" id="contact" aria-labelledby="contact-title">
       <div className="container contact__layout">
         <div className="contact__intro">
-          <p className="eyebrow">Contact</p>
-          <h2 id="contact-title">상담 문의</h2>
-          <p className="contact__description">궁금한 내용을 남기고 데모 입력 흐름을 확인해 보세요.</p>
+          <p className="eyebrow">{siteCopy.contact.eyebrow}</p>
+          <h2 id="contact-title">{siteCopy.contact.title}</h2>
+          <p className="contact__description">{siteCopy.contact.description}</p>
         </div>
         <div className="contact__form-area">
           <p className="contact__notice">
@@ -173,6 +173,7 @@ export default function ContactDemo() {
                     rows={6}
                     maxLength={1000}
                     autoComplete="off"
+                    placeholder={siteCopy.contact.messagePlaceholder}
                     value={draft.message}
                     onChange={(event) => handleChange("message", event.target.value)}
                     onBlur={() => handleBlur("message")}

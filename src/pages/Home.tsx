@@ -4,8 +4,11 @@ import ContactDemo from "../features/contact/ContactDemo";
 import { FloatingInquiry } from "../features/home/FloatingInquiry";
 import { About, Process } from "../features/home/HomeSections";
 import { Programs } from "../features/home/Programs";
+import { siteCopy } from "../content/site";
 import { Reviews } from "../features/home/Reviews";
 import "../features/home/home.css";
+
+const REVEAL_EASING = "cubic-bezier(.16,1,.3,1)";
 
 export function Home() {
   useEffect(() => {
@@ -14,23 +17,69 @@ export function Home() {
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
     )
       return;
+    const animations: Animation[] = [];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
           const element = entry.target as HTMLElement;
-          if (entry.isIntersecting) {
-            element.classList.remove("reveal-pending");
-            element.classList.add("revealed");
-            observer.unobserve(element);
-          } else element.classList.add("reveal-pending");
+          if (typeof element.animate === "function")
+            animations.push(
+              element.animate(
+                [
+                  {
+                    opacity: 0,
+                    transform: element.classList.contains("reveal-image")
+                      ? "translateY(16px) scale(.98)"
+                      : "translateY(16px)",
+                  },
+                  { opacity: 1, transform: "translateY(0) scale(1)" },
+                ],
+                { duration: 700, easing: REVEAL_EASING },
+              ),
+            );
+          element
+            .querySelectorAll<HTMLElement>(".diagram-line")
+            .forEach((line) => {
+              if (typeof line.animate === "function")
+                animations.push(
+                  line.animate(
+                    [
+                      { opacity: 0, transform: "scale(.4)" },
+                      { opacity: 1, transform: "scale(1)" },
+                    ],
+                    { duration: 650, easing: REVEAL_EASING },
+                  ),
+                );
+            });
+          element
+            .querySelectorAll<HTMLElement>(
+              ".blueprint li, .location-framework li, .process__list li",
+            )
+            .forEach((node, index) => {
+              if (typeof node.animate === "function")
+                animations.push(
+                  node.animate(
+                    [
+                      { opacity: 0, transform: "translateY(10px)" },
+                      { opacity: 1, transform: "translateY(0)" },
+                    ],
+                    { duration: 500, delay: index * 75, easing: REVEAL_EASING, fill: "backwards" },
+                  ),
+                );
+            });
+          observer.unobserve(element);
         });
       },
       { threshold: 0.05 },
     );
     document
-      .querySelectorAll(".about, .programs, .process, .reviews")
+      .querySelectorAll(".reveal-image, .reveal-visual")
       .forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      animations.forEach((animation) => animation.cancel());
+    };
   }, []);
   return (
     <main id="main-content">
@@ -46,28 +95,29 @@ export function Home() {
           />
         </picture>
         <div className="container hero__content">
-          <p className="eyebrow">Clarity for the next step</p>
+          <p className="eyebrow">{siteCopy.hero.eyebrow}</p>
           <h1 tabIndex={-1}>
-            복잡한 경영 과제에,
-            <br /> 실행할 수 있는 해답을.
+            {siteCopy.hero.titleLines[0]}
+            <br />
+            {siteCopy.hero.titleLines[1]}
           </h1>
           <p>
-            현황을 살피고 방향을 정리해 실행으로 이어갑니다.
+            {siteCopy.hero.descriptionLines[0]}
             <br />
-            지금 필요한 다음 단계를 함께 생각해 보세요.
+            {siteCopy.hero.descriptionLines[1]}
           </p>
           <div className="hero__actions">
             <Link className="button button--light" to="/#contact">
-              상담 폼 체험하기{" "}
+              {siteCopy.hero.primaryLabel}{" "}
               <span className="button__arrow" aria-hidden="true">
                 ↗
               </span>
             </Link>
             <Link className="hero__secondary" to="/#programs">
-              프로그램 살펴보기 <span aria-hidden="true">↗</span>
+              {siteCopy.hero.secondaryLabel} <span aria-hidden="true">↗</span>
             </Link>
           </div>
-          <p className="hero__notice">프론트엔드 MVP · 예시 콘텐츠</p>
+          <p className="hero__notice">{siteCopy.hero.demoLabel}</p>
           <a className="hero__scroll" href="#about">
             Scroll to explore <span aria-hidden="true">↓</span>
           </a>

@@ -18,3 +18,16 @@
 - SVG icons must be original simple geometry or a documented licensed package; no reference-site logos or icons are copied.
 
 - Matching Latin weight 600: `public/fonts/cormorant-garamond-latin-600.woff2`, same Fontsource 5.3.0 distribution and bundled Cormorant OFL license.
+
+
+## Medical practice opening consulting imagery (user-directed update)
+
+Added 2026-11-02 following the user's request to adapt the MVP to 병·의원 개원 컨설팅 and add imagery. These are illustrative stock images, not CONWEB's clinic, staff, customers or results. Each use must retain a visible example-image caption and descriptive alt text.
+
+| Local file | Source | Intended role |
+| --- | --- | --- |
+| `public/media/clinic-interior.webp` | [Unsplash photo-1629909613654-28e377c37b09](https://images.unsplash.com/photo-1629909613654-28e377c37b09) | Bright clinic/dental treatment-space example, 1600×1000 WebP q72 |
+| `public/media/medical-planning.webp` | [Unsplash photo-1576091160550-2173dba999ef](https://images.unsplash.com/photo-1576091160550-2173dba999ef) | Stethoscope/laptop healthcare-work planning example, 1200×900 WebP q72 |
+| `public/media/medical-professional.webp` | [Unsplash photo-1576091160399-112ba8d25d1d](https://images.unsplash.com/photo-1576091160399-112ba8d25d1d) | Medical professional at work, illustrative close-up, 1200×900 WebP q72 |
+
+All three use the [Unsplash License](https://unsplash.com/license), downloaded locally. No source-site hotlink at runtime. The original architectural hero remains an illustrative background; the additional images explain medical practice opening, planning and operations without inventing actual clients.

@@ -1,3 +1,4 @@
+import { siteCopy } from "../content/site";
 import { Link } from "react-router-dom";
 export function Footer() {
   return (
@@ -7,10 +8,10 @@ export function Footer() {
           <p className="brand">
             CONWEB<span>.</span>
           </p>
-          <p>생각을 실행으로 연결합니다.</p>
+          <p>{siteCopy.footer.tagline}</p>
         </div>
         <div>
-          <p>프론트엔드 MVP · 예시 콘텐츠</p>
+          <p>{siteCopy.footer.demoLabel}</p>
           <nav aria-label="섹션">
             <Link to="/#about">소개</Link><Link to="/#programs">프로그램</Link><Link to="/#process">진행 과정</Link><Link to="/#reviews">후기</Link><Link to="/#contact">문의하기</Link>
           </nav>

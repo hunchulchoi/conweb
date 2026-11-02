@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, useLocation } from "react-router-dom";
 import { App } from "../../App";
 import { describe, expect, it, vi } from "vitest";
 import ContactDemo from "./ContactDemo";
@@ -69,6 +69,8 @@ function renderContact(initialEntries = ["/"]) {
     </MemoryRouter>,
   );
 }
+
+function LocationProbe() { const location = useLocation(); return <output data-testid="location-probe">{location.pathname}{location.search}{location.hash}</output>; }
 
 function ProgramPrefill() {
   const { updateField } = useContactDraft();
@@ -214,9 +216,10 @@ describe("ContactDemo", () => {
     const sendBeaconSpy = vi.fn();
     Object.defineProperty(navigator, "sendBeacon", { configurable: true, value: sendBeaconSpy });
     window.history.replaceState(null, "", "/");
-    render(<MemoryRouter initialEntries={["/"]}><App /></MemoryRouter>);
+    render(<MemoryRouter initialEntries={["/"]}><App /><LocationProbe /></MemoryRouter>);
     await fillValidForm(user);
     await user.click(screen.getByRole("button", { name: "데모 입력 완료 확인" }));
+    expect(screen.getByTestId("location-probe")).toHaveTextContent(/^\/$/);
     await user.click(screen.getByRole("link", { name: "개인정보처리방침" }));
     expect(screen.getByRole("heading", { name: "개인정보처리방침 초안" })).toBeInTheDocument();
     await user.click(screen.getByRole("link", { name: "CONWEB 홈" }));
@@ -226,6 +229,7 @@ describe("ContactDemo", () => {
     expect(consoleSpies.every((spy) => !spy.mock.calls.length)).toBe(true);
     expect(sendBeaconSpy).not.toHaveBeenCalled();
     expect(openSpy).not.toHaveBeenCalled();
+    expect(screen.getByTestId("location-probe")).toHaveTextContent(/^\/$/);
     expect(window.location.search).toBe("");
     expect(window.location.hash).toBe("");
     fetchSpy.mockRestore();
@@ -238,13 +242,17 @@ describe("ContactDemo", () => {
 
   it("places the demo warning before all inputs and labels every control", () => {
     renderContact();
-    const section = screen.getByRole("region", { name: "상담 문의" });
+    const section = screen.getByRole("region", { name: "개원 상담" });
     const warning = within(section).getByText("프론트엔드 데모입니다. 입력 내용은 전송·저장되지 않습니다. 실제 개인정보 대신 예시 값을 입력해 주세요.");
     const inputs = within(section).getByLabelText("이름");
     expect(warning.compareDocumentPosition(inputs) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     for (const label of ["이름", "연락처", "이메일", "문의 내용"]) {
       expect(within(section).getByLabelText(label)).toBeInTheDocument();
     }
+    expect(within(section).getByLabelText("문의 내용")).toHaveAttribute(
+      "placeholder",
+      "개원 예정 지역, 진료과, 목표 시기와 궁금한 점을 알려주세요.",
+    );
     expect(within(section).getByLabelText(/관심 프로그램/)).toBeInTheDocument();
   });
 });

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Link, Route, Routes, useLocation } from "react-router-dom";
+import { siteCopy } from "./content/site";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { Home } from "./pages/Home";
@@ -33,6 +34,12 @@ function ScrollToLocation() {
   return null;
 }
 export function App() {
+  useEffect(() => {
+    document.title = siteCopy.metadata.title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", siteCopy.metadata.description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", siteCopy.metadata.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", siteCopy.metadata.description);
+  }, []);
   return (
     <ContactDraftProvider>
       <a className="skip-link" href="#main-content">

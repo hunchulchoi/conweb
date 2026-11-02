@@ -1,19 +1,29 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { programs } from "../../content/site";
+import { programs, siteCopy } from "../../content/site";
 import type { Program } from "../../content/site";
 import { useContactDraft } from "../contact/ContactDraft";
 
 function ProgramDetail({ program }: { program: Program }) {
   const { updateField } = useContactDraft();
   return (
-    <div className="program-detail">
+    <div className="program-detail" key={program.id}>
+      <figure className="program-detail__photo">
+        <img
+          src={program.imageSrc}
+          alt={program.imageAlt}
+          width="1200"
+          height="900"
+          loading="lazy"
+        />
+        <figcaption>{program.imageCaption}</figcaption>
+      </figure>
       <p className="eyebrow">For your next step</p>
       <h3>{program.title}</h3>
       <p className="program-detail__summary">{program.summary}</p>
       <dl>
         <div>
-          <dt>이런 팀에게</dt>
+          <dt>이런 원장님께</dt>
           <dd>{program.audience}</dd>
         </div>
         <div>
@@ -66,20 +76,20 @@ export function Programs({ items = programs }: { items?: Program[] }) {
       <div className="container">
         <div className="section-top">
           <div>
-            <p className="eyebrow">Programs</p>
+            <p className="eyebrow">{siteCopy.programs.eyebrow}</p>
             <h2 tabIndex={-1}>
-              필요한 지점에서
+              {siteCopy.programs.titleLines[0]}
               <br />
-              시작합니다.
+              {siteCopy.programs.titleLines[1]}
             </h2>
           </div>
-          <p>
-            지금의 상황에 맞는 프로그램을 선택해 보세요.
-            <br />각 프로그램의 내용과 결과물은 예시입니다.
-          </p>
+          <p>{siteCopy.programs.description}</p>
         </div>
         {items.length ? (
-          <div className="program-layout">
+          <div
+            className="program-layout"
+            style={{ "--program-count": items.length } as React.CSSProperties}
+          >
             {items.map((program, i) => (
               <div className="program-item" key={program.id}>
                 <button
@@ -114,13 +124,38 @@ export function Programs({ items = programs }: { items?: Program[] }) {
           <div className="empty-state">
             <p>프로그램 소개를 준비하고 있습니다.</p>
             <Link to="/#contact" className="text-link">
-              상담 폼 체험하기{" "}
-              <span aria-hidden="true">
-                ↗
-              </span>
+              상담 폼 체험하기 <span aria-hidden="true">↗</span>
             </Link>
           </div>
         )}
+        <figure className="location-framework reveal-visual">
+          <figcaption>
+            <p className="eyebrow">Location framework</p>
+            <h3>같은 기준으로 살펴보는 입지</h3>
+            <p>실제 분석 결과가 아닌 입지 검토 프레임 예시입니다.</p>
+          </figcaption>
+          <div className="location-framework__diagram">
+            <ol>
+              {[
+                ["접근성", "이동과 방문의 편의"],
+                ["주변환경", "생활권과 주변 시설"],
+                ["진료과 적합성", "진료 특성과 지역의 관계"],
+                ["운영조건", "공간과 운영의 현실적 조건"],
+              ].map(([title, text], i) => (
+                <li key={title}>
+                  <span className="number">0{i + 1}</span>
+                  <strong>{title}</strong>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ol>
+            <div className="location-framework__result">
+              <span className="diagram-line" aria-hidden="true" />
+              <span>COMPARISON</span>
+              <strong>입지 비교표</strong>
+            </div>
+          </div>
+        </figure>
       </div>
     </section>
   );

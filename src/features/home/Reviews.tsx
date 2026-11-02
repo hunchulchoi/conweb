@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { reviews } from "../../content/site";
+import { reviews, siteCopy } from "../../content/site";
 type Review = (typeof reviews)[number];
 const inquiry = (
   <Link to="/#contact" className="text-link">
@@ -28,14 +28,14 @@ export function Reviews({ items = reviews }: { items?: Review[] }) {
       <div className="container">
         <div className="section-top">
           <div>
-            <p className="eyebrow">Perspectives</p>
+            <p className="eyebrow">{siteCopy.reviews.eyebrow}</p>
             <h2 tabIndex={-1}>
-              함께하는 과정의
+              {siteCopy.reviews.titleLines[0]}
               <br />
-              다양한 이야기
+              {siteCopy.reviews.titleLines[1]}
             </h2>
           </div>
-          <p>실제 고객 후기가 아닌, 화면 구성을 위한 예시 콘텐츠입니다.</p>
+          <p>{siteCopy.reviews.description}</p>
         </div>
         {items.length ? (
           <div className="reviews__grid">

@@ -14,8 +14,8 @@ npm run typecheck
 npm run build
 ```
 
-The production output is in `dist`. Hero images and fonts are served locally from `public`; licensing and sources are documented in `docs/ASSETS.md`. Conweb Sans is a subset, with system fallback for missing characters.
+The production output is in `dist`. Images and fonts are served locally from `public`; licensing and sources are documented in `docs/ASSETS.md`. Conweb Sans is a subset, with system fallback for missing characters.
 
 ## Before launch
 
-Replace example copy, reviews and program data in `src/content/site.ts` with verified content, and review both policy drafts with appropriate advisers. A production inquiry API, privacy and security design, and hosting are separate follow-up work. Static hosting must rewrite unknown paths such as `/privacy` and `/terms` to `index.html` for client-side routing.
+Replace example copy, reviews and program data in `src/content/site.ts` with verified content, and review both policy drafts with appropriate advisers. A production inquiry API, privacy and security design, and hosting are separate follow-up work. `public/_redirects` provides the client-side route fallback for compatible hosts; other static hosts must configure an equivalent rewrite to `index.html`.
