@@ -3,6 +3,10 @@ import { Link } from "react-router-dom";
 import { programs, siteCopy } from "../../content/site";
 import type { Program } from "../../content/site";
 import { useContactDraft } from "../contact/ContactDraft";
+import { DiagramIcon } from "./DiagramIcon";
+import "./infographic-icons.css";
+
+const locationIcons = ["route", "streets", "stethoscope", "clipboard-check"] as const;
 
 function ProgramDetail({ program }: { program: Program }) {
   const { updateField } = useContactDraft();
@@ -143,7 +147,10 @@ export function Programs({ items = programs }: { items?: Program[] }) {
                 ["운영조건", "공간과 운영의 현실적 조건"],
               ].map(([title, text], i) => (
                 <li key={title}>
-                  <span className="number">0{i + 1}</span>
+                  <div className="location-framework__item-heading">
+                    <span className="number">0{i + 1}</span>
+                    <DiagramIcon name={locationIcons[i]} />
+                  </div>
                   <strong>{title}</strong>
                   <p>{text}</p>
                 </li>

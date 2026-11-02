@@ -1,16 +1,16 @@
 # CONWEB final verification record
 
-Date: 2026-11-02. Scope: 병·의원 개원 컨설팅 frontend MVP, implementation commit `360c6bc`. Local production preview: http://127.0.0.1:4173. No live inquiry service.
+Date: 2026-11-02. Scope: 병·의원 개원 컨설팅 frontend MVP, including the follow-up scrollable reviews and restrained infographic icons. Original medical implementation commit: `360c6bc`. Local production preview: http://127.0.0.1:4173. No live inquiry service.
 
 ## Automated checks
 
 | Check | Result |
 | --- | --- |
-| `npm test -- --run` | 3 files, 30 tests passed |
+| `npm test -- --run` | 4 files, 35 tests passed |
 | `npm run typecheck` | Passed |
 | `npm run build` | Passed; static output in `dist/` |
 | `npm audit` | 0 vulnerabilities |
-| Production JS | Approximately 68.26 kB gzip |
+| Production JS | Approximately 72.80 kB gzip |
 
 Tests cover validation boundaries, menu focus and background isolation, program selection, inquiry memory state, policy round trips, completion and reset behavior. These do not claim exhaustive browser coverage.
 
@@ -22,7 +22,7 @@ Local mobile-emulation run, final built app:
 | --- | --- | --- | --- |
 | 100 | 100 | 100 | 100 |
 
-LCP 0.8 s; CLS 0; total blocking time 0 ms; initial transfer approximately 656 KiB. Artifact: `output/qa/lighthouse-final-mobile.json`. Scores describe this local run, not a guarantee for production hosting or all devices.
+Final follow-up measurement: LCP 0.8 s; CLS 0; total blocking time 20 ms; initial transfer approximately 662 KiB. Artifact: `output/qa/lighthouse-scroll-icons.json`, Lighthouse 13.6.0. The table reports the four standard categories; the additional experimental agentic-browsing category is 50. Original medical baseline: `output/qa/lighthouse-final-mobile.json`. Scores describe local runs, not a guarantee for production hosting or all devices.
 
 ## Browser layout and motion
 
@@ -50,3 +50,18 @@ Firefox could not launch in this environment (“Could not find profile folder�
 Inquiry data stays in React memory, resets on refresh and is never submitted or persisted. Photos, program content, policies and reviews are illustrative. Real brand content, policy approval, API/mail/storage, hosting and domain setup are follow-up work.
 
 Generated screenshots and machine reports are ignored local artifacts under `output/qa/`; this record and reviewer reports are versioned.
+
+## Follow-up: review scrolling and infographic icons
+
+Plane CONWEB-25 and CONWEB-26 track this user-directed change. Luna implemented the review track and focused behavior coverage; Terra implemented the icons, stylesheet specificity fix and Korean paragraph wrapping.
+
+- Native horizontal overflow and scroll snap, with partial next-card visibility, previous/next buttons, actual scroll-edge disabled states, keyboard Left/Right/Home/End and reduced-motion-aware scrolling. Native scroll and resizing update the visible-range counter and controls. Nested review buttons retain their own keyboard behavior.
+- Existing example labels and expand/collapse behavior remain. Empty and single-review states have meaningful behavior. Print styles show every review and its full body in normal document flow, hiding navigation.
+- Thirteen decorative Solar Linear icons: five opening choices, four location criteria and four roadmap phases. Each is a local 24px SVG with consistent 1.5px artwork strokes, `aria-hidden` and `focusable="false"`. Source and CC BY 4.0 attribution are in `docs/ASSETS.md`.
+- Root final production Chromium checks at 320/375/390/768/1024/1280/1440px passed: no page overflow, working native wheel/buttons/keys, real end boundaries and reverse navigation, preserved labels/expansion, no vertical page jump from navigation buttons, correct three-column number/icon/text grids and no page errors. Evidence: `output/qa/followup-chromium.txt`.
+- Live 1440→390→1440 resizing preserves accurate end controls. Both reduced-motion and normal smooth navigation reach the actual boundary. Print emulation displays all three cards and full bodies with visible overflow and hidden controls. Evidence: `output/qa/followup-print-resize.txt`.
+- Claude identified native disabled buttons losing focus at the boundary. Luna changed them to guarded `aria-disabled` controls. Root Chromium at 390 and 1440px verifies that focus stays on each boundary button, Enter/Space/click perform no movement there, and reverse navigation works. Evidence: `output/qa/followup-boundary-focus.txt`.
+- Section screenshots: `output/qa/followup-{reviews,blueprint,location,roadmap}-{390,1440}.png`. Fixed header and floating CTA are hidden only during these detail captures so they do not cover diagram headings; the application is unchanged.
+- Native WebKit full-page captures: `output/qa/followup-webkit-desktop.png` and `output/qa/followup-webkit-mobile.png`. These use desktop and iPhone 13 emulation, not physical devices.
+
+Claude's independent [follow-up review](reviews/06-scroll-icons.md) approves the commit after rechecking the focus fix in Chrome and WebKit. Native wheel, emulated touch, keyboard navigation, print, reduced motion and all thirteen icons passed. Non-blocking follow-up: the visible-range counter includes any partially visible card, so at tablet/desktop widths it remains `01–03 / 03` even as the track moves; a 50% visibility threshold would make it a more useful position indicator. Minor review notes are preserved in the report.

@@ -2,7 +2,7 @@
 
 Korean-language demo site with illustrative content and an in-memory inquiry form. Form entries are neither transmitted nor persisted; use sample values. Reviews and program details are examples, not claims about actual clients or outcomes.
 
-Includes six home sections, three consulting programs, policy pages, local medical photography, three responsive infographics and reduced-motion-aware animation. Terra and Luna implemented the frontend; Claude approved the final review.
+Includes six home sections, three consulting programs, policy pages, local medical photography, three responsive infographics with restrained Solar line icons, horizontally scrollable reviews and reduced-motion-aware animation. Reviews support touch/trackpad scrolling, previous/next buttons and keyboard navigation. Terra and Luna implemented the frontend; Claude independently reviews implementation checkpoints.
 
 ## Local development
 
@@ -19,7 +19,7 @@ npx vite preview --host 127.0.0.1 --port 4173
 
 The production output is in `dist`. Images and fonts are served locally from `public`; licensing and sources are documented in `docs/ASSETS.md`. Conweb Sans is a subset, with system fallback for missing characters.
 
-Design tokens, responsive layouts and interaction rules: [DESIGN.md](DESIGN.md). Editable design source is the React/CSS implementation and that specification; no separate Figma file is included. Verification: [docs/qa.md](docs/qa.md), including 30 passing tests, four Lighthouse scores of 100, review evidence and browser limitations. Checkpoint history: [docs/implementation.md](docs/implementation.md).
+Design tokens, responsive layouts and interaction rules: [DESIGN.md](DESIGN.md). Editable design source is the React/CSS implementation and that specification; no separate Figma file is included. Verification: [docs/qa.md](docs/qa.md), including 35 passing tests, four standard Lighthouse scores of 100, review evidence and browser limitations. Checkpoint history: [docs/implementation.md](docs/implementation.md).
 
 ## Before launch
 

@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import { siteCopy, steps } from "../../content/site";
+import { DiagramIcon } from "./DiagramIcon";
+import "./infographic-icons.css";
 
 const areas = [
   ["입지", "진료과와 주변 환경을 함께 살핍니다."],
@@ -8,6 +10,9 @@ const areas = [
   ["인력", "역할과 업무 흐름을 정리합니다."],
   ["운영", "개원 이후 운영 기준을 준비합니다."],
 ];
+const areaIcons = ["map-point", "buildings-2", "medical-kit", "users-group-rounded", "settings"] as const;
+const processIcons = ["chat-round-dots", "map-point", "clipboard-text", "settings"] as const;
+
 export function About() {
   const copy = siteCopy.about;
   return (
@@ -61,6 +66,7 @@ export function About() {
               {areas.map(([title, description], i) => (
                 <li key={title}>
                   <span className="number">0{i + 1}</span>
+                  <DiagramIcon name={areaIcons[i]} />
                   <div>
                     <strong>{title}</strong>
                     <p>{description}</p>
@@ -93,6 +99,7 @@ export function Process() {
                 <span>0{i + 1}</span>
               </div>
               <p className="process__phase">PHASE 0{i + 1}</p>
+              <DiagramIcon name={processIcons[i]} />
               <h3>{step.title}</h3>
               <p>{step.description}</p>
               <p className="process__output">

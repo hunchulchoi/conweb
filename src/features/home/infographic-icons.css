@@ -1,0 +1,45 @@
+/* Decorative Solar artwork stays within the three diagram layouts. */
+.blueprint .diagram-icon,
+.location-framework .diagram-icon,
+.process__list .diagram-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  color: #927a50;
+}
+
+.blueprint .blueprint__body li {
+  grid-template-columns: 48px 24px minmax(0, 1fr);
+  column-gap: 14px;
+}
+
+.blueprint li > .diagram-icon {
+  margin-top: 1px;
+}
+
+.blueprint__body li p,
+.location-framework__diagram li p,
+.process__list li p {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.location-framework__item-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.process__list .diagram-icon {
+  margin-top: 16px;
+  color: #d6bd8c;
+}
+
+@media (max-width: 767px) {
+  .blueprint .blueprint__body li {
+    grid-template-columns: 32px 24px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+}

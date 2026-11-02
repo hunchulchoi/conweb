@@ -31,9 +31,18 @@ Branch: `feat/frontend-mvp`. All app changes are reviewed and committed. User-di
 | `022c743` | Completion and route focus fix |
 | `057de56` | Reviewed complete responsive MVP |
 | `360c6bc` | Reviewed medical content, photos, three premium infographics, motion and visual fixes |
+| `3ce1c6c` | Final medical MVP verification record and Plane progress |
 
 Terra owned the foundation, home integration and medical/infographic work; Luna owned the contact form and validation. Claude independently reviewed the checkpoints and approved the final fixes in `docs/reviews/05-final-signoff.md`. The coordinator reran production browser flows, responsive geometry and Lighthouse. Full evidence and limitations are recorded in `docs/qa.md`.
 
 The frontend implementation is delivered. Firefox could not launch in this environment, and physical devices were not tested; the broader browser-coverage issue CONWEB-21 remains open. Actual inquiry delivery, backend, production policy approval, hosting and domains remain outside this MVP.
 
 Plane's existing 24 issues now include per-item implementation evidence and commit references. Modules 01–05 are completed; module 06 remains in progress for CONWEB-21's unverified browser/device coverage. CONWEB-24 closes with the documentation checkpoint. No arbitrary assignees or delivery dates were added.
+
+## Follow-up: scrollable reviews and restrained icons
+
+User-directed scope is tracked in CONWEB-25 and CONWEB-26 under module 04. Luna implemented a native horizontal review track, measured edge controls, keyboard navigation, visible-range announcements and print fallback. Terra added thirteen local Solar Linear icons, preserved responsive number/icon/text grids and refined Korean paragraph wrapping. Icon attribution records the actual CC BY 4.0 artwork license.
+
+Root verification: 35 tests across 4 files, production build and a 7-width Chromium scroll/layout matrix passed. Claude's boundary-focus finding was fixed by Luna with regression coverage and actual browser verification. Existing inquiry transmission/storage restrictions are unchanged. Final evidence is in `docs/qa.md`; Claude's follow-up review is recorded separately from the original medical-content signoff.
+
+Claude approved the follow-up commit in `docs/reviews/06-scroll-icons.md`, with Chrome/WebKit checks and a non-blocking note about the desktop visible-range counter. CONWEB-25·26 close with the reviewed follow-up commit; the existing Firefox/physical-device coverage limitation remains in CONWEB-21.
