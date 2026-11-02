@@ -96,4 +96,3 @@ Scope: only the fix source plus a new browser run against the rebuilt preview (`
 
 - 0 page errors and 0 console errors across all 6 engine/width runs.
 - Not covered: full suite, typecheck and build (root), Firefox and WebKit PDF rendering, and physical devices (the 21 existing limits remain untested).
-
