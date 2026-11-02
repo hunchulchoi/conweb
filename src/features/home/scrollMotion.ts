@@ -3,9 +3,9 @@ const EASING = "cubic-bezier(.16,1,.3,1)";
 // Targets are deliberately leaves or independent blocks: no child receives a
 // second fade from an animated ancestor.
 const targets: Array<{ selector: string; kind: string }> = [
-  { selector: ".about__grid > div > .eyebrow, .about__grid > div > h2, .about__grid > div > .section-intro, .section-top .eyebrow, .section-top h2, .section-top > p, .process > .container > .eyebrow, .process > .container > h2, .process__intro, .contact__intro > *", kind: "heading" },
+  { selector: ".about__grid > div > .eyebrow, .about__grid > div > h2, .about__grid > div > .section-intro, .section-top .eyebrow, .section-top h2, .section-top > p, .process > .container > .eyebrow, .process > .container > h2, .process__intro, .contact__intro > *, .consultant__content > *", kind: "heading" },
   { selector: ".about__row", kind: "row" },
-  { selector: ".about__photo, .program-detail__photo", kind: "photo" },
+  { selector: ".about__photo, .program-detail__photo, .consultant__photo", kind: "photo" },
   { selector: ".program-choice", kind: "choice" },
   { selector: ".blueprint figcaption, .location-framework figcaption, .blueprint__center, .location-framework__result", kind: "figure" },
   { selector: ".blueprint li, .location-framework li", kind: "item" },

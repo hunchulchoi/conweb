@@ -7,7 +7,10 @@ import { Programs } from "../features/home/Programs";
 import { siteCopy } from "../content/site";
 import { Reviews } from "../features/home/Reviews";
 import { setupScrollMotion } from "../features/home/scrollMotion";
+import { TrustMetrics } from "../features/home/TrustMetrics";
+import { ConsultantProfile } from "../features/home/ConsultantProfile";
 import "../features/home/home.css";
+import "../features/home/expertise.css";
 
 export function Home() {
   const mainRef = useRef<HTMLElement>(null);
@@ -56,7 +59,9 @@ export function Home() {
           </a>
         </div>
       </section>
+      <TrustMetrics />
       <About />
+      <ConsultantProfile />
       <Programs />
       <Process />
       <Reviews />

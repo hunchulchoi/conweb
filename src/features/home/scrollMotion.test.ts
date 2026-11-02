@@ -40,6 +40,7 @@ const fixture = `
         <ol><li>Area</li></ol>
       </figure>
     </section>
+    <section class="consultant"><figure class="consultant__photo"><img alt=""><figcaption>Example</figcaption></figure><div class="consultant__content"><p>Example profile</p><h2>Name</h2><ul><li>Work</li></ul><a href="#contact">Contact</a></div></section>
     <section class="programs">
       <div class="section-top"><div><p class="eyebrow">Programs</p><h2>Title</h2></div><p>Intro</p></div>
       <button class="program-choice">Choice</button>
@@ -171,6 +172,9 @@ describe("setupScrollMotion", () => {
       ".about h2",
       ".about .section-intro",
       ".about__row",
+      ".consultant__photo",
+      ".consultant__content > h2",
+      ".consultant__content > ul",
       ".program-choice",
       ".program-detail__photo",
       ".blueprint li",
@@ -184,6 +188,8 @@ describe("setupScrollMotion", () => {
       expect(element, `${selector} should exist in the Home fixture`).not.toBeNull();
       expect(observed).toContain(element);
     });
+    expect(observed).not.toContain(page.querySelector(".consultant__content"));
+    expect(observed).not.toContain(page.querySelector(".consultant__content li"));
     cleanup();
   });
 

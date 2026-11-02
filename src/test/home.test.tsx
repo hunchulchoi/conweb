@@ -81,7 +81,11 @@ test("review expands its full example body", async () => {
   const toggle = within(article).getByRole("button", { name: /내용 더 보기/ });
   await user.click(toggle);
   expect(toggle).toHaveAttribute("aria-expanded", "true");
-  expect(within(article).getByText(/공간과 인력 등 여러 준비 항목/)).toBeInTheDocument();
+  expect(
+    within(article).getByText(
+      "공간과 장비, 인력 계획을 한 번에 결정하기 어려운 상황을 가정한 예시입니다. 검토할 항목을 나누고, 먼저 확인할 일과 이후 결정할 일을 실행 순서로 정리했습니다. 실제 상담이나 수행 사례, 고객 평가를 바탕으로 한 내용이 아닙니다.",
+    ),
+  ).toBeVisible();
 });
 
 test("empty program and review collections offer inquiry", () => {
@@ -107,7 +111,9 @@ test("empty program and review collections offer inquiry", () => {
 test("medical visuals, roadmap, and example labels are rendered", () => {
   render(<MemoryRouter><App /></MemoryRouter>);
   expect(screen.getAllByText("디자인 예시 후기").length).toBeGreaterThanOrEqual(3);
-  for (const name of ["개원 계획", "입지 비교표", "접근성", "주변환경", "진료과 적합성", "운영조건", "후보 입지 비교표", "개원 준비 로드맵"]) expect(screen.getByText(name)).toBeInTheDocument();
+  const blueprint = within(document.querySelector(".blueprint")!);
+  expect(blueprint.getByText("개원 계획")).toBeInTheDocument();
+  for (const name of ["입지 비교표", "접근성", "주변환경", "진료과 적합성", "운영조건", "후보 입지 비교표", "개원 준비 로드맵"]) expect(screen.getByText(name)).toBeInTheDocument();
   expect(screen.getAllByAltText(/청진기와 노트북/).length).toBeGreaterThan(0);
   expect(screen.getByAltText("병원 내부 공간 예시 이미지")).toBeInTheDocument();
 });
@@ -153,7 +159,7 @@ test("missing animation API leaves observed content visible", () => {
   class DeferredObserver extends Observer { observe(target: Element) { queueMicrotask(() => super.observe(target)); } }
   globalThis.IntersectionObserver = DeferredObserver as unknown as typeof IntersectionObserver;
   render(<MemoryRouter><App /></MemoryRouter>);
-  expect(screen.getByText("개원 계획")).toBeVisible();
+  expect(within(document.querySelector(".blueprint")!).getByText("개원 계획")).toBeVisible();
   globalThis.IntersectionObserver = oldObserver;
 });
 
@@ -166,7 +172,7 @@ test("reduced motion skips entry observers and leaves content available", () => 
   render(<MemoryRouter><App /></MemoryRouter>);
   // FloatingInquiry observes visibility; Home must not add another observer.
   expect(create).toHaveBeenCalledTimes(1);
-  expect(screen.getByText("개원 계획")).toBeVisible();
+  expect(within(document.querySelector(".blueprint")!).getByText("개원 계획")).toBeVisible();
   globalThis.IntersectionObserver = oldObserver;
   window.matchMedia = oldMatchMedia;
 });

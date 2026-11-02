@@ -368,3 +368,7 @@ body { overflow-wrap: anywhere; }
 @keyframes menu-enter { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
 
 @media (max-width: 767px) { html { scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom)); } }
+
+@media print {
+  .site-header, .floating-inquiry, .skip-link { display: none; }
+}

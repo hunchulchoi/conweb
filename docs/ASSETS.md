@@ -32,6 +32,12 @@ Added 2026-11-02 following the user's request to adapt the MVP to 병·의원 �
 
 All three use the [Unsplash License](https://unsplash.com/license), downloaded locally. No source-site hotlink at runtime. The original architectural hero remains an illustrative background; the additional images explain medical practice opening, planning and operations without inventing actual clients.
 
+## Consultant profile portrait
+
+- Source: [Unsplash portrait photo-1580489944761-15a19d654956](https://images.unsplash.com/photo-1580489944761-15a19d654956?fm=webp&w=1200&q=80), downloaded 2026-11-02 under the [Unsplash License](https://unsplash.com/license).
+- Local file: `public/media/consultant-portrait.webp` (1200×1510 WebP). The image is a stock example, unrelated to the fictional profile; the person is not an actual CONWEB consultant and does not endorse CONWEB.
+- Built-in image generation was attempted but failed due to missing `api.model.images.request` scope; no generated asset is used.
+
 ## Infographic icons
 
 The opening blueprint, location framework, and process roadmap use Solar Linear icons by [480 Design](https://www.figma.com/community/file/1166831539721848736), licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Artwork was sourced from [Iconify's Solar collection, version 1.2.13](https://www.npmjs.com/package/@iconify-json/solar/v/1.2.13); its metadata identifies the creator and license. The selected `*-linear` SVG shapes are embedded locally in `src/features/home/DiagramIcon.tsx`, converted to JSX and styled for size and color; their geometry is unchanged. No runtime icon service or package is used.

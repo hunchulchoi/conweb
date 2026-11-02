@@ -23,9 +23,22 @@ function ReviewItem({ review, lead }: { review: Review; lead: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <article className={`review ${lead ? "review--lead" : ""}`}>
-      <p className="review__label">{review.label}</p>
-      <p className="review__quote">“{review.summary}”</p>
+      <div className="review__topline">
+        <p className="review__label">{review.label}</p>
+        <span className="review__disclaimer">실제 수행 사례 아님</span>
+      </div>
       <p className="review__situation">{review.situation}</p>
+      <h3 className="review__title">{review.summary}</h3>
+      <dl className="review__details">
+        <div><dt>진료과</dt><dd>{review.specialty}</dd></div>
+        <div><dt>지역</dt><dd>{review.region}</dd></div>
+        <div><dt>준비 기간</dt><dd>{review.preparation}</dd></div>
+        <div><dt>결과</dt><dd>{review.result}</dd></div>
+      </dl>
+      <blockquote className="review__quote">
+        <p>“{review.quote}”</p>
+        <cite>원장 코멘트 · 예시 문구</cite>
+      </blockquote>
       <p className="review__body" hidden={!open}>
         {review.body}
       </p>
@@ -48,12 +61,29 @@ function getVisibleReviewRange(track: HTMLDivElement) {
   const right = left + track.clientWidth;
   const visible = cards.flatMap((card, index) => {
     const rect = card.getBoundingClientRect();
-    return rect.right > left && rect.left < right ? [index + 1] : [];
+    const width = Math.max(0, Math.min(rect.right, right) - Math.max(rect.left, left));
+    if (!width || !rect.width) return [];
+    return [{
+      index: index + 1,
+      fraction: width / rect.width,
+      centerDistance: Math.abs((Math.max(rect.left, left) + Math.min(rect.right, right)) / 2 - (left + right) / 2),
+    }];
   });
+  const majority = visible.filter(({ fraction }) => fraction >= 0.5);
+  const range = majority.length
+    ? majority
+    : visible.length
+      ? [visible.reduce((best, current) =>
+          current.fraction > best.fraction ||
+          (current.fraction === best.fraction && current.centerDistance < best.centerDistance)
+            ? current
+            : best,
+        )]
+      : [];
 
   return {
-    visibleStart: visible[0] ?? 1,
-    visibleEnd: visible[visible.length - 1] ?? 1,
+    visibleStart: range[0]?.index ?? 1,
+    visibleEnd: range[range.length - 1]?.index ?? 1,
   };
 }
 
