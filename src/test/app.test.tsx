@@ -11,7 +11,7 @@ test("navigates between policy drafts and home", async () => {
       <App />
     </MemoryRouter>,
   );
-  await user.click(screen.getByRole("link", { name: "개인정보처리방침" }));
+  await user.click(within(screen.getByRole("contentinfo")).getByRole("link", { name: "개인정보처리방침" }));
   expect(
     screen.getByRole("heading", { name: "개인정보처리방침 초안" }),
   ).toBeInTheDocument();

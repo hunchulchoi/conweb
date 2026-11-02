@@ -4,6 +4,7 @@ import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { Home } from "./pages/Home";
 import { Policy } from "./pages/Policy";
+import { ContactDraftProvider } from "./features/contact/ContactDraft";
 
 function ScrollToLocation() {
   const { pathname, hash, key } = useLocation();
@@ -18,7 +19,7 @@ function ScrollToLocation() {
 }
 export function App() {
   return (
-    <>
+    <ContactDraftProvider>
       <a className="skip-link" href="#main-content">
         본문 바로가기
       </a>
@@ -41,7 +42,7 @@ export function App() {
         />
       </Routes>
       <Footer />
-    </>
+    </ContactDraftProvider>
   );
 }
 export default App;

@@ -1,3 +1,5 @@
+import ContactDemo from "../features/contact/ContactDemo";
+
 export function Home() {
   return (
     <main id="main-content">
@@ -31,10 +33,11 @@ export function Home() {
             <span id="programs">프로그램 준비 중</span>
             <span id="process">진행 과정 준비 중</span>
             <span id="reviews">후기 준비 중</span>
-            <span id="contact">문의 준비 중</span>
+            <span>문의 준비 중</span>
           </div>
         </div>
       </section>
+      <ContactDemo />
     </main>
   );
 }
