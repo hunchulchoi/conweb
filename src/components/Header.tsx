@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { siteCopy } from "../content/site";
 import { Link, useLocation } from "react-router-dom";
+import { BrandLogo } from "./BrandLogo";
 
 const links = [
   ["about", "소개"],
@@ -122,7 +123,7 @@ export function Header() {
         className={`site-header ${scrolled || location.pathname !== "/" ? "site-header--light" : ""}`}
       >
         <Link className="brand" to="/" aria-label="CONWEB 홈">
-          CONWEB<span>.</span>
+          <BrandLogo />
         </Link>
         <nav className="desktop-nav" aria-label="주요 메뉴">
           {navLinks()}
@@ -152,7 +153,7 @@ export function Header() {
         >
           <div className="mobile-menu__top">
             <span className="brand">
-              CONWEB<span>.</span>
+              <BrandLogo />
             </span>
             <button
               className="menu-close"

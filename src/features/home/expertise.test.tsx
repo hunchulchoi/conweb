@@ -100,6 +100,11 @@ describe("demo expertise", () => {
     render(<MemoryRouter><ConsultantProfile /></MemoryRouter>);
     expect(screen.getByText("가상 인물 · 예시 프로필")).toBeTruthy();
     expect(screen.getByText("스톡 이미지 · 예시 프로필과 무관")).toBeTruthy();
+    const photo = screen.getByRole("img", { name: "베이지색 정장을 입고 태블릿을 든 여성" });
+    expect(photo.getAttribute("src")).toBe("/media/consultant-suit-tablet.webp");
+    expect(photo.getAttribute("width")).toBe("1200");
+    expect(photo.getAttribute("height")).toBe("1800");
+    expect(photo.getAttribute("loading")).toBe("lazy");
     expect(screen.getByRole("link", { name: /상담 폼 체험하기/ }).getAttribute("href")).toBe("/#contact");
   });
 });

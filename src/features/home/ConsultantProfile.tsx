@@ -6,7 +6,7 @@ export function ConsultantProfile() {
     <section className="section consultant" aria-labelledby="consultant-title">
       <div className="container consultant__grid">
         <figure className="consultant__photo">
-          <img src="/media/consultant-portrait.webp" width="1200" height="1510" loading="lazy" alt="미소 짓는 여성의 인물 사진" />
+          <img src="/media/consultant-suit-tablet.webp" width="1200" height="1800" loading="lazy" alt="베이지색 정장을 입고 태블릿을 든 여성" />
           <figcaption>스톡 이미지 · 예시 프로필과 무관</figcaption>
         </figure>
         <div className="consultant__content">

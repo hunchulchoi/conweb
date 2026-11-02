@@ -167,11 +167,24 @@ test("reduced motion skips entry observers and leaves content available", () => 
   const oldObserver = globalThis.IntersectionObserver;
   const oldMatchMedia = window.matchMedia;
   const create = vi.fn();
-  globalThis.IntersectionObserver = class { constructor() { create(); } observe() {} disconnect() {} } as unknown as typeof IntersectionObserver;
+  const observed: Element[][] = [];
+  globalThis.IntersectionObserver = class {
+    targets: Element[] = [];
+    constructor() { create(); observed.push(this.targets); }
+    observe(target: Element) { this.targets.push(target); }
+    disconnect() {}
+  } as unknown as typeof IntersectionObserver;
   window.matchMedia = vi.fn().mockReturnValue({ matches: true });
   render(<MemoryRouter><App /></MemoryRouter>);
-  // FloatingInquiry observes visibility; Home must not add another observer.
-  expect(create).toHaveBeenCalledTimes(1);
+  // FloatingInquiry and Reviews keep their visibility observers; reduced motion skips entry targets.
+  expect(create).toHaveBeenCalledTimes(2);
+  const targets = observed.flat();
+  expect(targets).toEqual(expect.arrayContaining([
+    document.getElementById("reviews"),
+    document.getElementById("contact"),
+    document.querySelector("footer"),
+  ]));
+  expect(targets.some((target) => target.matches(".review, .blueprint li, .trust-metrics__grid"))).toBe(false);
   expect(within(document.querySelector(".blueprint")!).getByText("개원 계획")).toBeVisible();
   globalThis.IntersectionObserver = oldObserver;
   window.matchMedia = oldMatchMedia;

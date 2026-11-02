@@ -1,0 +1,35 @@
+.brand-logo {
+  --brand-accent: #c8a968;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: currentColor;
+  white-space: nowrap;
+}
+
+.brand .brand-logo {
+  color: currentColor;
+}
+
+.brand-logo__mark {
+  display: block;
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+
+.brand .brand-logo__word {
+  color: currentColor;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+}
+
+.brand .brand-logo__dot {
+  color: var(--brand-accent);
+  margin-left: -8px;
+}
+
+.footer .brand-logo {
+  --brand-accent: #d2b77f;
+}

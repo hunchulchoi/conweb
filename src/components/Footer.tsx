@@ -1,12 +1,13 @@
 import { siteCopy } from "../content/site";
 import { Link } from "react-router-dom";
+import { BrandLogo } from "./BrandLogo";
 export function Footer() {
   return (
     <footer className="footer">
       <div className="container footer__inner">
         <div>
           <p className="brand">
-            CONWEB<span>.</span>
+            <BrandLogo />
           </p>
           <p>{siteCopy.footer.tagline}</p>
         </div>
