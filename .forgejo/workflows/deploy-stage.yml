@@ -1,0 +1,35 @@
+name: Deploy stage
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+      - 'stage-*'
+  workflow_dispatch:
+
+concurrency:
+  group: conweb-stage
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: conweb-stage-host
+    steps:
+      - name: Deploy the event commit
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+          SOURCE_REF: ${{ github.ref }}
+        run: |
+          set -eu
+          WORK_DIR="$(mktemp -d "${RUNNER_TEMP:-/tmp}/conweb-stage.XXXXXX")"
+          trap 'rm -rf "$WORK_DIR"' EXIT HUP INT TERM
+
+          git clone --no-checkout https://forgejo.dgst.me/choihunchul/conweb "$WORK_DIR/repo"
+          git -C "$WORK_DIR/repo" fetch origin "$SOURCE_REF"
+          git -C "$WORK_DIR/repo" checkout --detach "$SOURCE_SHA"
+          test "$(git -C "$WORK_DIR/repo" rev-parse HEAD)" = "$(git -C "$WORK_DIR/repo" rev-parse "${SOURCE_SHA}^{commit}")"
+
+          cd "$WORK_DIR/repo"
+          python3 scripts/deploy-stage.py --sha "$SOURCE_SHA" --ref "$SOURCE_REF"

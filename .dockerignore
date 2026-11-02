@@ -1,0 +1,21 @@
+# Allow only inputs needed by the image build.
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!index.html
+!tsconfig.json
+!vite.config.ts
+!src/
+!src/**
+!public/
+!public/**
+!deploy/
+!deploy/nginx.conf
+# Never include local environment files, even under allowed directories.
+**/.env
+**/.env.*
+**/.git
+**/node_modules
+**/dist
+**/output

@@ -1,0 +1,41 @@
+services:
+  web:
+    image: conweb:${CONWEB_IMAGE_TAG:-stage}
+    pull_policy: never
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: traefik_default
+      traefik.http.routers.conweb.rule: Host(`conweb.devfor.link`)
+      traefik.http.routers.conweb.entrypoints: websecure
+      traefik.http.routers.conweb.tls: "true"
+      traefik.http.routers.conweb.tls.certresolver: letsencrypt
+      traefik.http.services.conweb.loadbalancer.server.port: "8080"
+      app: conweb
+      environment: stage
+      org.opencontainers.image.version: ${APP_VERSION:-stage}
+      org.opencontainers.image.revision: ${GIT_SHA:-unknown}
+    networks:
+      - traefik_default
+
+networks:
+  traefik_default:
+    external: true
