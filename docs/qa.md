@@ -2,6 +2,18 @@
 
 Date: 2026-11-02. Scope: 병·의원 개원 컨설팅 frontend MVP, including scrollable reviews, restrained infographic icons and scroll-triggered animation. Original medical implementation commit: `360c6bc`; reviews/icons checkpoint: `9803f6c`. Local production preview: http://127.0.0.1:4173. No live inquiry service.
 
+## Final follow-up: trust content and case studies (CONWEB-30–32)
+
+Current tree: 51/51 tests passed; typecheck and production build passed. Built assets are 75.56 kB gzip JavaScript and 6.85 kB gzip CSS. Earlier counts below remain checkpoint-specific history.
+
+The home page now has eight sections: four one-time demo metrics (three animated quantities and one static 1:1 ratio), an illustrative consultant profile with a licensed local portrait, and three case-study reviews. The case cards show specialty, region, preparation period and outcome; example feedback is labeled. The review counter uses a 50% visible-card threshold and falls back to the most visible card.
+
+Chromium, Firefox and WebKit viewport emulation at 320, 375, 390, 768, 1024, 1280 and 1440 px showed no horizontal overflow and no page errors. The authoritative interaction runs are `output/playwright/ux-followup/{chromium,firefox,webkit}-controls.txt`: Home/End, counter movement, boundary focus, no vertical jump, expansion, print bodies, menu focus return and policy draft retention passed at 390 and 1440 px. `chromium.txt` contains an early control sample taken before the scroll settled; use the controls file for those results.
+
+`output/playwright/ux-followup/motion-portrait-print-final.txt` records one-time counting, live reduced-motion behavior, the static ratio, portrait dimensions and crops (390 px 4:3, 1440 px 4:5, `50% 25%`), print visibility and zero page errors. These are browser viewport emulations, not physical-device checks. Firefox was restored for this run; physical devices remain untested, so CONWEB-21 remains open. No deployment success is asserted by this follow-up.
+
+Claude's final [independent review](reviews/09-trust-case-studies.md) approves the current implementation with no blockers; the print, ratio and portrait findings are resolved. The optional one-frame entrance flash on a large scroll jump remains a polish note.
+
 ## Automated checks
 
 | Check | Result |

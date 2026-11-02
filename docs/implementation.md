@@ -55,3 +55,9 @@ CONWEB-27 tracks the user's request for scroll animation. Terra replaced the ori
 Root measured a 2px desktop review-track overflow during the original 20px reveal. Terra limited review movement to 14px within the track's existing padding. The final static build is approximately 73.68kB gzip JavaScript, with no new dependencies or UI copy changes.
 
 Claude approved this checkpoint in `docs/reviews/07-scroll-motion.md` after independent Chrome/WebKit checks. The non-blocking one-frame entry blink on large scroll jumps is preserved as a follow-up note. CONWEB-27 closes with this reviewed commit; CONWEB-21 remains the browser/physical-device coverage item.
+
+## Follow-up: trust content and opening case studies
+
+CONWEB-30–32 add four clearly labeled demo metrics, an illustrative consultant profile with a licensed local portrait, and case-study review cards. Three metrics count once; the 1:1 ratio stays static. Reviews show specialty, region, preparation period and outcome, label sample feedback, and report the cards at least 50% visible with a dominant-card fallback. Keyboard navigation, native horizontal scrolling, reduced motion, print and empty/single states are covered.
+
+Final verification: 51/51 tests, typecheck and production build passed; gzip output is 75.56 kB JavaScript and 6.85 kB CSS. Chromium, restored Firefox and WebKit viewport emulation passed the seven-width layout matrix; interaction checks passed at 390 and 1440 px. Claude's final independent review approves the current implementation with no blockers; the optional one-frame entrance flash remains a polish note. Evidence and the physical-device limitation are recorded in `docs/qa.md`; CONWEB-21 remains open for physical-device coverage. Review details are in `docs/reviews/09-trust-case-studies.md`.

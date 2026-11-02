@@ -2,7 +2,7 @@
 
 Korean-language demo site with illustrative content and an in-memory inquiry form. Form entries are neither transmitted nor persisted; use sample values. Reviews and program details are examples, not claims about actual clients or outcomes.
 
-Includes six home sections, three consulting programs, policy pages, local medical photography, three responsive infographics with restrained Solar line icons, horizontally scrollable reviews and scroll-triggered text/card/photo/connector animations. Motion respects keyboard focus, reduced-motion changes and print, with visible content when browser animation support is unavailable. Reviews support touch/trackpad scrolling, previous/next buttons and keyboard navigation. Terra and Luna implemented the frontend; Claude independently reviews implementation checkpoints.
+Includes eight home sections, three consulting programs, policy pages, local medical photography, four demo trust metrics, an illustrative consultant profile, case-study reviews, three responsive infographics with restrained Solar line icons, horizontally scrollable reviews and scroll-triggered text/card/photo/connector animations. Motion respects keyboard focus, reduced-motion changes and print, with visible content when browser animation support is unavailable. Reviews support touch/trackpad scrolling, previous/next buttons and keyboard navigation. Terra and Luna implemented the frontend; Claude independently reviews implementation checkpoints.
 
 ## Local development
 
@@ -19,7 +19,7 @@ npx vite preview --host 127.0.0.1 --port 4173
 
 The production output is in `dist`. Images and fonts are served locally from `public`; licensing and sources are documented in `docs/ASSETS.md`. Conweb Sans is a subset, with system fallback for missing characters.
 
-Design tokens, responsive layouts and interaction rules: [DESIGN.md](DESIGN.md). Editable design source is the React/CSS implementation and that specification; no separate Figma file is included. Verification: [docs/qa.md](docs/qa.md), including 42 passing tests, production-browser evidence and limitations. Checkpoint history: [docs/implementation.md](docs/implementation.md).
+Design tokens, responsive layouts and interaction rules: [DESIGN.md](DESIGN.md). Editable design source is the React/CSS implementation and that specification; no separate Figma file is included. Verification: [docs/qa.md](docs/qa.md), including 51 passing tests, production-browser evidence and limitations. Checkpoint history: [docs/implementation.md](docs/implementation.md).
 
 Stage hosting and deployment evidence: [docs/deployment.md](docs/deployment.md).
 
