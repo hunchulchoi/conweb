@@ -32,6 +32,7 @@ Branch: `feat/frontend-mvp`. All app changes are reviewed and committed. User-di
 | `057de56` | Reviewed complete responsive MVP |
 | `360c6bc` | Reviewed medical content, photos, three premium infographics, motion and visual fixes |
 | `3ce1c6c` | Final medical MVP verification record and Plane progress |
+| `9803f6c` | Reviewed horizontal reviews and restrained infographic line icons |
 
 Terra owned the foundation, home integration and medical/infographic work; Luna owned the contact form and validation. Claude independently reviewed the checkpoints and approved the final fixes in `docs/reviews/05-final-signoff.md`. The coordinator reran production browser flows, responsive geometry and Lighthouse. Full evidence and limitations are recorded in `docs/qa.md`.
 
@@ -46,3 +47,11 @@ User-directed scope is tracked in CONWEB-25 and CONWEB-26 under module 04. Luna 
 Root verification: 35 tests across 4 files, production build and a 7-width Chromium scroll/layout matrix passed. Claude's boundary-focus finding was fixed by Luna with regression coverage and actual browser verification. Existing inquiry transmission/storage restrictions are unchanged. Final evidence is in `docs/qa.md`; Claude's follow-up review is recorded separately from the original medical-content signoff.
 
 Claude approved the follow-up commit in `docs/reviews/06-scroll-icons.md`, with Chrome/WebKit checks and a non-blocking note about the desktop visible-range counter. CONWEB-25·26 close with the reviewed follow-up commit; the existing Firefox/physical-device coverage limitation remains in CONWEB-21.
+
+## Follow-up: scroll choreography
+
+CONWEB-27 tracks the user's request for scroll animation. Terra replaced the original Home-only reveal effect with a scoped controller for text, rows, cards, photographs, infographic items/connectors and the inquiry section. Luna added seven lifecycle/accessibility regression cases; the full suite has 42 passing tests across five files. Content is visible without IO/WAAPI support, and focus, live reduced-motion settings, print and teardown cancel active animation. Native scroll and the inquiry/review interaction contracts are preserved.
+
+Root measured a 2px desktop review-track overflow during the original 20px reveal. Terra limited review movement to 14px within the track's existing padding. The final static build is approximately 73.68kB gzip JavaScript, with no new dependencies or UI copy changes.
+
+Claude approved this checkpoint in `docs/reviews/07-scroll-motion.md` after independent Chrome/WebKit checks. The non-blocking one-frame entry blink on large scroll jumps is preserved as a follow-up note. CONWEB-27 closes with this reviewed commit; CONWEB-21 remains the browser/physical-device coverage item.

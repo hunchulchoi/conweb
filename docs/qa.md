@@ -1,16 +1,16 @@
 # CONWEB final verification record
 
-Date: 2026-11-02. Scope: 병·의원 개원 컨설팅 frontend MVP, including the follow-up scrollable reviews and restrained infographic icons. Original medical implementation commit: `360c6bc`. Local production preview: http://127.0.0.1:4173. No live inquiry service.
+Date: 2026-11-02. Scope: 병·의원 개원 컨설팅 frontend MVP, including scrollable reviews, restrained infographic icons and scroll-triggered animation. Original medical implementation commit: `360c6bc`; reviews/icons checkpoint: `9803f6c`. Local production preview: http://127.0.0.1:4173. No live inquiry service.
 
 ## Automated checks
 
 | Check | Result |
 | --- | --- |
-| `npm test -- --run` | 4 files, 35 tests passed |
+| `npm test -- --run` | 5 files, 42 tests passed |
 | `npm run typecheck` | Passed |
 | `npm run build` | Passed; static output in `dist/` |
 | `npm audit` | 0 vulnerabilities |
-| Production JS | Approximately 72.80 kB gzip |
+| Production JS | Approximately 73.68 kB gzip |
 
 Tests cover validation boundaries, menu focus and background isolation, program selection, inquiry memory state, policy round trips, completion and reset behavior. These do not claim exhaustive browser coverage.
 
@@ -22,7 +22,7 @@ Local mobile-emulation run, final built app:
 | --- | --- | --- | --- |
 | 100 | 100 | 100 | 100 |
 
-Final follow-up measurement: LCP 0.8 s; CLS 0; total blocking time 20 ms; initial transfer approximately 662 KiB. Artifact: `output/qa/lighthouse-scroll-icons.json`, Lighthouse 13.6.0. The table reports the four standard categories; the additional experimental agentic-browsing category is 50. Original medical baseline: `output/qa/lighthouse-final-mobile.json`. Scores describe local runs, not a guarantee for production hosting or all devices.
+Latest scroll-motion measurement: LCP 0.8 s; CLS 0; total blocking time 30 ms; initial transfer approximately 663 KiB. Artifact: `output/qa/lighthouse-scroll-motion.json`, Lighthouse 13.6.0. The table reports the four standard categories; the additional experimental agentic-browsing category is 50. Earlier checkpoints: `output/qa/lighthouse-scroll-icons.json` and `output/qa/lighthouse-final-mobile.json`. Scores describe local runs, not a guarantee for production hosting or all devices.
 
 ## Browser layout and motion
 
@@ -65,3 +65,21 @@ Plane CONWEB-25 and CONWEB-26 track this user-directed change. Luna implemented 
 - Native WebKit full-page captures: `output/qa/followup-webkit-desktop.png` and `output/qa/followup-webkit-mobile.png`. These use desktop and iPhone 13 emulation, not physical devices.
 
 Claude's independent [follow-up review](reviews/06-scroll-icons.md) approves the commit after rechecking the focus fix in Chrome and WebKit. Native wheel, emulated touch, keyboard navigation, print, reduced motion and all thirteen icons passed. Non-blocking follow-up: the visible-range counter includes any partially visible card, so at tablet/desktop widths it remains `01–03 / 03` even as the track moves; a 50% visibility threshold would make it a more useful position indicator. Minor review notes are preserved in the report.
+
+## Follow-up: scroll-triggered page animation
+
+CONWEB-27 adds one-time entrance animation to headings, introductions, rows, program choices/photos, infographic captions/items, roadmap steps, review cards and inquiry content. Staggers are capped at 240ms; text/cards move gently, photographs scale from 0.98, and connectors draw along their actual horizontal or vertical axis. Only opacity/transform animate, with no persistent hidden base CSS or scroll handler.
+
+Terra implemented the scoped controller and cleanup; Luna added seven lifecycle/accessibility regressions. Full tests: 42/42 across five files. Typecheck and production build passed; no new dependencies, UI copy or font changes. The original Home reveal effect is replaced, avoiding duplicate observers for the same animation.
+
+Root production Chromium evidence:
+
+- At 390 and 1440px, a row progresses from opacity0 → approximately0.972 →1; after completion no transform remains. Vertical (1×32) and horizontal (64×1) connectors progress from collapsed to full scale. All sampled delays are within240ms with backwards fill only.
+- Focus inside the inquiry form immediately cancels its entrance and restores opacity1. Live reduced-motion, beforeprint/print media and route teardown cancel owned animation. Cleanup removes all motion metadata; no active owned animations remain.
+- No IntersectionObserver, no WAAPI, a throwing WAAPI and initial reduced motion all leave section text, rows and form visible, with zero page errors.
+- Final review-card entrance has no vertical track overflow: 390px clientHeight/scrollHeight356/356; 1440px421/421. The original2px desktop overflow was fixed with a14px review-only offset.
+- A normal wheel scroll through the entire page reaches every motion kind, with all3 about rows animated exactly once. Scrolling back and down again keeps their call count at1. No page width overflow or running animation remains at completion.
+
+Artifacts: `output/qa/scroll-motion-browser.txt` and `output/qa/scroll-motion-walk.txt`. These use viewport emulation and controlled animation sampling; they do not claim physical-device coverage. Existing Firefox/physical-device limitations and the optional desktop review-counter polish remain unchanged.
+
+Claude's independent [scroll-motion review](reviews/07-scroll-motion.md) approves the final source after Chrome/WebKit checks at390/1440px. Normal entry/completion, connector axes, final review geometry, reduced motion, print, focus/anchors, API fallbacks and route/program lifecycle passed. One non-blocking polish item remains: a large scroll jump can paint a newly entered element fully opaque for one frame before its fade begins. Anticipating entry with a small positive observer root margin is suggested as a follow-up. The review also records a pre-existing, out-of-scope FloatingInquiry failure when the IO constructor itself throws.
