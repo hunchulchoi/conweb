@@ -174,7 +174,7 @@
 }
 .contact__complete p:focus {
   outline: 3px solid var(--focus);
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
 @media (max-width: 1023px) {
   .contact__layout {

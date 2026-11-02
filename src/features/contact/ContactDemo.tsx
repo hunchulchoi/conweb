@@ -25,16 +25,20 @@ export default function ContactDemo() {
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [resetFocusPending, setResetFocusPending] = useState(false);
+  const [completionFocusPending, setCompletionFocusPending] = useState(false);
   const firstInputRef = useRef<HTMLInputElement>(null);
   const completionRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
-    if (completed) completionRef.current?.focus();
+    if (completed && completionFocusPending) {
+      completionRef.current?.focus();
+      setCompletionFocusPending(false);
+    }
     else if (resetFocusPending) {
       firstInputRef.current?.focus();
       setResetFocusPending(false);
     }
-  }, [completed, resetFocusPending]);
+  }, [completed, completionFocusPending, resetFocusPending]);
 
   function handleChange(field: keyof ContactDraft, value: string | boolean) {
     updateField(field, value);
@@ -72,6 +76,7 @@ export default function ContactDemo() {
       document.getElementById(`contact-${firstInvalid}`)?.focus();
       return;
     }
+    setCompletionFocusPending(true);
     setCompleted(true);
   }
 

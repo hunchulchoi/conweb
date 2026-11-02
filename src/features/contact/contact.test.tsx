@@ -44,7 +44,7 @@ describe("validateContactDraft", () => {
   });
 
   it("checks email shape, whitespace, and maximum length", () => {
-    for (const email of ["a@b", "a@@b.com", "a b@example.com", `a@${"x".repeat(250)}.com`]) {
+    for (const email of ["a@b", "a@@b.com", "a b@example.com", `a@${"x".repeat(250)}.com`, `a@${"b".repeat(249)}.com`]) {
       expect(validateContactDraft({ ...validDraft, email })).toHaveProperty("email", "이메일 형식을 확인해 주세요.");
     }
     expect(validateContactDraft({ ...validDraft, email: "  minji@example.com  " })).not.toHaveProperty("email");
@@ -115,6 +115,32 @@ describe("ContactDemo", () => {
     setItemSpy.mockRestore();
   });
 
+  it("keeps completion in memory across policy and home/program navigation without refocusing it", async () => {
+    const user = userEvent.setup();
+    render(<MemoryRouter initialEntries={["/"]}><App /></MemoryRouter>);
+    await fillValidForm(user);
+    await user.click(screen.getByRole("button", { name: "데모 입력 완료 확인" }));
+    const done = screen.getByText("데모 입력 확인이 끝났습니다. 실제 상담 신청은 접수되지 않았습니다.");
+    expect(done).toHaveFocus();
+
+    await user.click(screen.getByRole("link", { name: "개인정보처리방침" }));
+    expect(screen.getByRole("heading", { name: "개인정보처리방침 초안" })).toBeInTheDocument();
+    await user.click(screen.getByRole("link", { name: "CONWEB 홈" }));
+    expect(screen.getByText("데모 입력 확인이 끝났습니다. 실제 상담 신청은 접수되지 않았습니다.")).toBeInTheDocument();
+    expect(done).not.toHaveFocus();
+
+    await user.click(screen.getByRole("link", { name: "이용약관" }));
+    await user.click(screen.getByRole("link", { name: "메인 복귀" }));
+    expect(screen.getByText("데모 입력 확인이 끝났습니다. 실제 상담 신청은 접수되지 않았습니다.")).toBeInTheDocument();
+    expect(done).not.toHaveFocus();
+
+    await user.click(screen.getByRole("link", { name: "이용약관" }));
+    await user.click(within(screen.getByRole("navigation", { name: "주요 메뉴" })).getByRole("link", { name: "프로그램" }));
+    expect(screen.getByText("데모 입력 확인이 끝났습니다. 실제 상담 신청은 접수되지 않았습니다.")).toBeInTheDocument();
+    expect(done).not.toHaveFocus();
+    expect(window.location.hash).toBe("");
+  });
+
   it("updates invalid field feedback as the user edits it", async () => {
     const user = userEvent.setup();
     renderContact();
@@ -154,22 +180,59 @@ describe("ContactDemo", () => {
     expect(screen.getByLabelText("연락처")).toHaveValue("01012345678");
   });
 
+  it("returns completed state to the form when a program is prefetched and keeps other fields", async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter>
+        <ContactDraftProvider>
+          <ContactDemo />
+          <ProgramPrefill />
+        </ContactDraftProvider>
+      </MemoryRouter>,
+    );
+    await fillValidForm(user);
+    await user.click(screen.getByRole("button", { name: "데모 입력 완료 확인" }));
+    expect(screen.getByText("데모 입력 확인이 끝났습니다. 실제 상담 신청은 접수되지 않았습니다.")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "프로그램에서 문의하기" }));
+    expect(screen.getByRole("button", { name: "데모 입력 완료 확인" })).toBeInTheDocument();
+    expect(screen.getByLabelText("이름")).toHaveValue(validDraft.name);
+    expect(screen.getByLabelText("연락처")).toHaveValue(validDraft.phone);
+    expect(screen.getByLabelText("이메일")).toHaveValue(validDraft.email);
+    expect(screen.getByLabelText(/관심 프로그램/)).toHaveValue("strategy");
+    expect(screen.getByLabelText("문의 내용")).toHaveValue(validDraft.message);
+    expect(screen.getByRole("checkbox", { name: /데모 동의/ })).toBeChecked();
+  });
+
   it("retains draft through privacy navigation and makes no transmission or persistent writes", async () => {
     const user = userEvent.setup();
     const fetchSpy = vi.spyOn(globalThis, "fetch");
     const setItemSpy = vi.spyOn(Storage.prototype, "setItem");
+    const consoleSpies = [vi.spyOn(console, "log"), vi.spyOn(console, "info"), vi.spyOn(console, "warn"), vi.spyOn(console, "error")];
+    const openSpy = vi.spyOn(XMLHttpRequest.prototype, "open");
+    const sendBeaconDescriptor = Object.getOwnPropertyDescriptor(navigator, "sendBeacon");
+    const sendBeaconSpy = vi.fn();
+    Object.defineProperty(navigator, "sendBeacon", { configurable: true, value: sendBeaconSpy });
+    const initialUrl = { href: window.location.href, search: window.location.search, hash: window.location.hash };
     render(<MemoryRouter initialEntries={["/"]}><App /></MemoryRouter>);
-    await user.type(screen.getByLabelText("이름"), "민지");
-    await user.type(screen.getByLabelText("문의 내용"), "사업 운영 방향을 검토하고 싶습니다.");
-    await user.click(within(screen.getByRole("region", { name: "상담 문의" })).getByRole("link", { name: "개인정보처리방침" }));
+    await fillValidForm(user);
+    await user.click(screen.getByRole("button", { name: "데모 입력 완료 확인" }));
+    await user.click(screen.getByRole("link", { name: "개인정보처리방침" }));
     expect(screen.getByRole("heading", { name: "개인정보처리방침 초안" })).toBeInTheDocument();
     await user.click(screen.getByRole("link", { name: "CONWEB 홈" }));
-    expect(screen.getByLabelText("이름")).toHaveValue("민지");
-    expect(screen.getByLabelText("문의 내용")).toHaveValue("사업 운영 방향을 검토하고 싶습니다.");
+    expect(screen.getByText("데모 입력 확인이 끝났습니다. 실제 상담 신청은 접수되지 않았습니다.")).toBeInTheDocument();
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(setItemSpy).not.toHaveBeenCalled();
+    expect(consoleSpies.every((spy) => !spy.mock.calls.length)).toBe(true);
+    expect(sendBeaconSpy).not.toHaveBeenCalled();
+    expect(openSpy).not.toHaveBeenCalled();
+    expect({ href: window.location.href, search: window.location.search, hash: window.location.hash }).toEqual(initialUrl);
     fetchSpy.mockRestore();
     setItemSpy.mockRestore();
+    consoleSpies.forEach((spy) => spy.mockRestore());
+    openSpy.mockRestore();
+    if (sendBeaconDescriptor) Object.defineProperty(navigator, "sendBeacon", sendBeaconDescriptor);
+    else Reflect.deleteProperty(navigator, "sendBeacon");
   });
 
   it("places the demo warning before all inputs and labels every control", () => {
