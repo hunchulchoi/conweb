@@ -21,6 +21,8 @@ The production output is in `dist`. Images and fonts are served locally from `pu
 
 Design tokens, responsive layouts and interaction rules: [DESIGN.md](DESIGN.md). Editable design source is the React/CSS implementation and that specification; no separate Figma file is included. Verification: [docs/qa.md](docs/qa.md), including 42 passing tests, production-browser evidence and limitations. Checkpoint history: [docs/implementation.md](docs/implementation.md).
 
+Stage hosting and deployment evidence: [docs/deployment.md](docs/deployment.md).
+
 ## Before launch
 
 Replace example copy, reviews and program data in `src/content/site.ts` with verified content, and review both policy drafts with appropriate advisers. A production inquiry API, privacy and security design, and hosting are separate follow-up work. `public/_redirects` provides the client-side route fallback for compatible hosts; other static hosts must configure an equivalent rewrite to `index.html`.

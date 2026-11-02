@@ -83,3 +83,29 @@ Root production Chromium evidence:
 Artifacts: `output/qa/scroll-motion-browser.txt` and `output/qa/scroll-motion-walk.txt`. These use viewport emulation and controlled animation sampling; they do not claim physical-device coverage. Existing Firefox/physical-device limitations and the optional desktop review-counter polish remain unchanged.
 
 Claude's independent [scroll-motion review](reviews/07-scroll-motion.md) approves the final source after Chrome/WebKit checks at390/1440px. Normal entry/completion, connector axes, final review geometry, reduced motion, print, focus/anchors, API fallbacks and route/program lifecycle passed. One non-blocking polish item remains: a large scroll jump can paint a newly entered element fully opaque for one frame before its fade begins. Anticipating entry with a small positive observer root margin is suggested as a follow-up. The review also records a pre-existing, out-of-scope FloatingInquiry failure when the IO constructor itself throws.
+
+## Initial stage verification snapshot (2026-11-02)
+
+The first actual push to `main` deployed successfully in [Forgejo Actions run
+1](https://forgejo.dgst.me/choihunchul/conweb/actions/runs/1). At this snapshot,
+the public site [conweb.devfor.link](https://conweb.devfor.link) served initial
+main deployment revision `15e733bc56209811287823ddbc69a96c6bf212d5` as version
+`stage` in `/version.json`. Portainer stack `conweb` (ID 60, endpoint 3 on the
+local socket) was healthy as `conweb-web-1`, image
+`conweb:sha-15e733bc5620-stage`.
+
+Root's public HTTPS preflight returned HTTP 200 for `/`, `/privacy`, `/terms`,
+`/healthz`, and `/version.json`; the version matched `stage` and the full SHA.
+Hashed JavaScript and CSS assets returned 200 with immutable caching, the hero
+media and WOFF2 font returned 200 with expected bytes, and a missing asset
+returned 404. The Docker Node 22 build passed 42/42 tests and verified a
+non-root read-only runtime, SPA fallback, and health/version endpoints. The
+deploy checks the running image ID as well as its tag and reported
+version/revision.
+
+Cloudflare ingress preserved the existing 41 rules and appended `conweb`; DNS
+uses the existing tunnel. The repository-scoped runner with label
+`conweb-stage-host` is active. See [deployment details](deployment.md) for the
+release-tag deployment and verification steps. Existing Firefox and
+physical-device coverage limitations above still apply. The inquiry form
+remains a memory-only demo and does not submit or persist data.
